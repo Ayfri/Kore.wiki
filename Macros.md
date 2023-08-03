@@ -1,0 +1,72 @@
+# Macros
+
+Macros recently added support for macros inside functions in Minecraft 1.20.2.
+
+## Using Macros
+
+To define a macro, use the `macro()` function:
+
+```kotlin
+say("I'm gonna use the macro ${macro("foo")}")
+```
+
+Inside a Minecraft function:
+
+```kotlin
+function("my_function") {
+  say("This is my macro: ${macro("bar")}") 
+}
+```
+
+When called, this will substitute the actual text of the macro.
+
+You can also evaluate a list of macros and have fully dynamic commands:
+
+```kotlin 
+eval("command", "arg1", "arg2")
+// equals to minecraft code:
+// $$(command) $(arg1) $(arg2)
+```
+
+## Calling functions with macros
+
+You can call a function with macros by using the new `arguments` argument.
+
+```kotlin
+function("my_function", arguments = nbt { this["bar"] = "baz" })
+```
+
+That can also be a DataArgument (block position/entity selector/storage).
+
+```kotlin
+function(
+    "my_function",
+    arguments = allEntities {
+        type = EntityTypes.MARKER
+        name = "test"
+    },
+    path = "data.test" // optional path is available
+)
+```
+
+## Defining Macro Classes
+
+For more complex macro usage, you can create a `Macros` subclass to define your macros:
+
+```kotlin
+class MyMacros : Macros() {
+  val myMacro by "my_macro"
+}
+```
+
+Then pass an instance to your function:
+
+```kotlin
+function("my_function", ::MyMacros) {
+  say(macros.myMacro)
+} 
+```
+
+Now you can access the macros on the `macros` property.
+
+This also allows validating that required macros are defined when calling the function with an NBT Compound.
