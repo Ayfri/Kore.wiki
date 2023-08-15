@@ -111,7 +111,7 @@ function("my_function") {
 }
 ```
 
-For commands that take complex types as arguments, you should use the `.asArg()` function.
+For commands that take complex types as arguments, you should use the `.asArg()` function inside `literal()` function.
 For Argument types, you don't have to use this.
 
 See the code of the repository for more examples.<br>
