@@ -111,8 +111,12 @@ function("my_function") {
 }
 ```
 
-See the code of the repository for more examples.
-[Link to `weather` command.](https://github.com/Ayfri/Datapack-DSL/blob/master/src/main/kotlin/commands/Weather.kt)
+For commands that take complex types as arguments, you should use the `.asArg()` function.
+For Argument types, you don't have to use this.
+
+See the code of the repository for more examples.<br>
+[Link to `time` command.](https://github.com/Ayfri/Datapack-DSL/blob/master/datapackDSL/src/main/kotlin/commands/Time.kt)<br>
+[Link to `weather` command.](https://github.com/Ayfri/Datapack-DSL/blob/master/datapackDSL/src/main/kotlin/commands/Weather.kt)
 
 ## Complex Commands
 
