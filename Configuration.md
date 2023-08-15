@@ -21,5 +21,6 @@ The available configuration options are:
 
 - `prettyPrint` - Whether to pretty print the JSON. Default is `false`.
 - `prettyPrintIndent` - The string to use for indenting when pretty printing. Only whitespace characters are allowed. Default is empty string.
+- `generatedFunctionsFolder` - The folder where the generated functions are stored. Defaults to `"generated_scopes"`.
 
 Configuring a datapack is pretty useful for debugging.
