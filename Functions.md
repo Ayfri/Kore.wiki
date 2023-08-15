@@ -179,8 +179,9 @@ execute {
 This will generate a function with a random name that will be called by the `execute` command.
 
 > Note: The generated functions will be generated inside a folder named `generated_scopes` in the `functions` folder.
+> You can change the folder to whatever you want in [Configuration](./Configuration).
 
-> Note: The generated name will have this pattern `generated_${hashCode()}`, where `hashCode()` is the hash code of the `execute` builder.
+> Note: The generated name will have this pattern `generated_${hashCode()}`, where `hashCode()` is the hash code of the function.
 > This means that if you use the same `execute` builder multiple times, it will generate the same function name and reuse the same function.
 
 # Debugging
