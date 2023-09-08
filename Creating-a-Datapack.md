@@ -1,6 +1,6 @@
 # Creating a DataPack
 
-A DataPack in DataPackDSL represents a Minecraft datapack that contains custom game data and resources.
+A DataPack in Kore represents a Minecraft datapack that contains custom game data and resources.
 
 To create a DataPack, use the `dataPack` function:
 

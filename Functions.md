@@ -88,7 +88,7 @@ addLine("say Hello from raw command!")
 
 ## Available Commands
 
-All commands from the version cited in the [README](https://github.com/Ayfri/Datapack-DSL/README.md) are available.
+All commands from the version cited in the [README](https://github.com/Ayfri/Kore/README.md) are available.
 
 ## Custom Commands
 
@@ -115,8 +115,8 @@ For commands that take complex types as arguments, you should use the `.asArg()`
 For Argument types, you don't have to use this.
 
 See the code of the repository for more examples.<br>
-[Link to `time` command.](https://github.com/Ayfri/Datapack-DSL/blob/master/datapackDSL/src/main/kotlin/commands/Time.kt)<br>
-[Link to `weather` command.](https://github.com/Ayfri/Datapack-DSL/blob/master/datapackDSL/src/main/kotlin/commands/Weather.kt)
+[Link to `time` command.](https://github.com/Ayfri/Kore/blob/master/datapackDSL/src/main/kotlin/commands/Time.kt)<br>
+[Link to `weather` command.](https://github.com/Ayfri/Kore/blob/master/datapackDSL/src/main/kotlin/commands/Weather.kt)
 
 ## Complex Commands
 

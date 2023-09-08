@@ -1,1 +1,1 @@
-Welcome to the Datapack-DSL wiki!
+Welcome to the Kore wiki!
