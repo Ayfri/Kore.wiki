@@ -1,0 +1,147 @@
+# Scoreboards
+
+You can manage scoreboards with the `scoreboard` command:
+
+```kotlin
+scoreboard.objectives.add("my_objective", ScoreboardCriteria.DUMMY)
+```
+
+## Creating objectives
+
+You have multiple forms of the `scoreboard` command:
+
+```kotlin
+scoreboard {
+	objectives {
+		add("my_objective", ScoreboardCriteria.DUMMY)
+	}
+}
+// so that you can add/manage multiple objectives at once
+
+scoreboard {
+	objective("my_objective") {
+		add(ScoreboardCriteria.DUMMY)
+	}
+}
+```
+
+## Managing objectives
+
+You can add, remove, set display name, set display slot, set render type of objectives:
+
+```kotlin
+scoreboard {
+	objective("my_objective") {
+		add(ScoreboardCriteria.DUMMY, displayName = textComponent("My Objective", Color.GOLD))
+		setDisplaySlot(DisplaySlots.sidebar)
+		setRenderType(RenderType.INTEGER)
+	}
+}
+```
+
+## Manager players
+
+You can manage players with the `players` block:
+
+```kotlin
+scoreboard {
+	players {
+		add(allPlayers(), "my_objective", 1)
+		remove(self(), "my_objective", 5)
+		reset(self(), "my_objective")
+		set(self(), "my_objective", 10)
+
+		operation(self(), "my_objective", Operation.ADD, self(), "my_objective")
+	}
+}
+```
+
+You can also manage an objective for multiple selectors at once:
+
+```kotlin
+scoreboard {
+	players {
+		objective("my_objective") {
+			add(self(), 1)
+			remove(self(), 5)
+			reset(self())
+			set(self(), 10)
+
+			operation(self(), Operation.ADD, self(), objective)
+		}
+	}
+}
+```
+
+Or also manage an objective for a single selector:
+
+```kotlin
+scoreboard {
+	player(self()) {
+		objective("my_objective") {
+			add(1)
+			remove(5)
+			reset()
+			set(10)
+
+			operation(Operation.ADD, self(), objective)
+		}
+	}
+}
+```
+
+These methods offer a more readable way to manage objectives, and avoid repetition operations invoking multiple times the same
+selector/objective.
+
+## Scoreboard Displays
+
+Scoreboard Displays are a new helper that let you manage right sidebar displays, like on servers.
+
+You can create a display with the `scoreboardDisplay` function:
+
+```kotlin
+scoreboardDisplay("my_display") {
+	displayName = textComponent("My Display", Color.GOLD)
+
+	setLine(0, textComponent("Line 1", Color.AQUA))
+	appendLine(textComponent("Line 2", Color.AQUA))
+	emptyLine()
+	appendLine("Line 4", Color.AQUA)
+
+	appendLine(textComponent("Line 2", Color.AQUA)) {
+		createIf { // this line will only be created if the condition is true, this is executed in an `execute if` block
+			predicate("stonks")
+		}
+	}
+}
+```
+
+You can also change the line numbers display:
+
+```kotlin
+scoreboardDisplay("my_display") {
+	decreasing = false
+	startingScore = 0
+}
+```
+
+## Resetting Scoreboards
+
+You can reset all scoreboards with the `resetAll` function:
+
+```kotlin
+ScoreboardDisplay.resetAll()
+```
+
+## How it works
+
+Scoreboard Displays are generated using fake players and teams, it will create teams with randomized numbers as name to avoid conflicts.
+Each line = 1 team, and each team has a suffix with the line text, then a fake player is added to the team with the score of the line
+number.
+For dynamic animations of displays, there aren't any solution for that currently.
+The only way to do that is to use a binary tree of functions, checking the score of the player between 0 and the middle of the maximum
+score, then between the middle and the maximum, and split the function in two, and so on.
+Then, when you arrive to the last function, you can call the `setLine` function to set the line text.
+And you repeat this for each line.
+
+If you have a better solution, maybe using macros, feel free to create functions for that and create a pull request.
