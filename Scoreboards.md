@@ -133,6 +133,12 @@ You can reset all scoreboards with the `resetAll` function:
 ScoreboardDisplay.resetAll()
 ```
 
+## Limitations
+
+Scoreboard Displays are displayed the same way to everyone, so you can't have different displays for different players.
+You can at least have different displays for different team colors, but that's all (so there's a property to set the display slot).
+The sidebar is limited to 15 lines, so you can't have more than 15 lines in a display.
+
 ## How it works
 
 Scoreboard Displays are generated using fake players and teams, it will create teams with randomized numbers as name to avoid conflicts.
