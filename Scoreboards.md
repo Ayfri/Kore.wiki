@@ -14,13 +14,14 @@ You have multiple forms of the `scoreboard` command:
 scoreboard {
 	objectives {
 		add("my_objective", ScoreboardCriteria.DUMMY)
+		// this form lets you manage multiple objectives at once
 	}
 }
-// so that you can add/manage multiple objectives at once
 
 scoreboard {
 	objective("my_objective") {
 		add(ScoreboardCriteria.DUMMY)
+		// this form lets you manage a single objective
 	}
 }
 ```
@@ -39,7 +40,7 @@ scoreboard {
 }
 ```
 
-## Manager players
+## Manage players
 
 You can manage players with the `players` block:
 
@@ -52,6 +53,15 @@ scoreboard {
 		set(self(), "my_objective", 10)
 
 		operation(self(), "my_objective", Operation.ADD, self(), "my_objective")
+	}
+
+	player(self()) {
+		add("my_objective", 1)
+		remove("my_objective", 5)
+		reset("my_objective")
+		set("my_objective", 10)
+
+		operation("my_objective", Operation.ADD, self(), "my_objective")
 	}
 }
 ```
