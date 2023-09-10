@@ -14,7 +14,7 @@ Inside a Minecraft function:
 
 ```kotlin
 function("my_function") {
-  say("This is my macro: ${macro("bar")}") 
+	say("This is my macro: ${macro("bar")}")
 }
 ```
 
@@ -40,12 +40,12 @@ That can also be a DataArgument (block position/entity selector/storage).
 
 ```kotlin
 function(
-    "my_function",
-    arguments = allEntities {
-        type = EntityTypes.MARKER
-        name = "test"
-    },
-    path = "data.test" // optional path is available
+	"my_function",
+	arguments = allEntities {
+		type = EntityTypes.MARKER
+		name = "test"
+	},
+	path = "data.test" // optional path is available
 )
 ```
 
@@ -55,7 +55,7 @@ For more complex macro usage, you can create a `Macros` subclass to define your 
 
 ```kotlin
 class MyMacros : Macros() {
-  val myMacro by "my_macro"
+	val myMacro by "my_macro"
 }
 ```
 
@@ -63,10 +63,10 @@ Then pass an instance to your function:
 
 ```kotlin
 function("my_function", ::MyMacros) {
-  say(macros.myMacro)
+	say(macros.myMacro)
 } 
 ```
 
 Now you can access the macros on the `macros` property.
 
-This also allows validating that required macros are defined when calling the function with an NBT Compound.
+This also allows validating macros that are required when calling the function with an NBT Compound.

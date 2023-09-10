@@ -98,7 +98,7 @@ For example, imagine you created a mod that adds a new command `/my_command` tha
 You can create a builder for this command like this:
 
 ```kotlin
-import functions.Function
+import io.github.ayfri.kore.functions.Function
 
 fun Function.myCommand(player: String, message: String) = addLine(command("my_command", literal(player), literal(message)))
 ```
