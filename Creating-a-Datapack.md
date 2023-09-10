@@ -13,6 +13,8 @@ dataPack("my_datapack") {
 This will generate the datapack with the given name in the `out` folder by default.
 If `generate()` is not called, the datapack will not be generated.
 
+**Use `generateZip()` method to generate the datapack as a zip file.**
+
 ## Changing Output Folder
 
 To change the output folder, use the `path` property:
