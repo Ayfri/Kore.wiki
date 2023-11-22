@@ -135,6 +135,26 @@ scoreboardDisplay("my_display") {
 }
 ```
 
+#### New since 1.20.3
+
+You can now hide the values of the lines:
+
+```kotlin
+scoreboardDisplay("my_display") {
+	appendLine("a") {
+		hideValue = true // this will hide the value of the line
+	}
+
+	appendLine("b")
+
+	hideValues() // this will hide the values of all lines
+	// you can also provide a range of indices for the lines to hide
+}
+```
+
+Feel free to add feedback if you have any idea to improve this or to use other features from
+the new `scoreboard players display numberformat` subcommand.
+
 ### Resetting Scoreboard Displays
 
 You can reset all scoreboards with the `resetAll` function:
@@ -161,3 +181,8 @@ Then, when you arrive to the last function, you can call the `setLine` function 
 And you repeat this for each line.
 
 If you have a better solution, maybe using macros, feel free to create functions for that and create a pull request.
+
+#### New since 1.20.3
+
+Now scoreboard displays can be created more easily as you can now customize the display of each player as a text component.
+No teams are created anymore, and the display is generated using the `scoreboard players display name` command, achieving the same result.
