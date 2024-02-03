@@ -89,7 +89,7 @@ fun Function.teleportToSpawn(player: String) {
 }
 ```
 
-Then you can call this function with macros:
+Then you can call this function with your argument as a macro:
 
 ```kotlin
 teleportToSpawn("jeb_")
