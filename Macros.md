@@ -70,3 +70,27 @@ function("my_function", ::MyMacros) {
 Now you can access the macros on the `macros` property.
 
 This also allows validating macros that are required when calling the function with an NBT Compound.
+
+## Best Practice
+
+When using macros, you can create a function with arguments that calls the function with the macros:
+
+```kotlin
+fun main() {
+	dataPack {
+		function("teleport_to_spawn") {
+			teleport(player(macro("player")), vec3())
+		}
+	}
+}
+
+fun Function.teleportToSpawn(player: String) {
+	function("teleport_to_spawn", arguments = nbt { this["player"] = player })
+}
+```
+
+Then you can call this function with macros:
+
+```kotlin
+teleportToSpawn("jeb_")
+```
