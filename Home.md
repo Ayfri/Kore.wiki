@@ -10,4 +10,4 @@ Explore the different pages:
 
 Helpers:
 
-- [Display Entities](/helpers/display-entities)
+- [Display Entities](./helpers/display-entities)
