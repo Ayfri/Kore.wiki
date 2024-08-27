@@ -5,9 +5,9 @@ Explore the different pages:
 - [Configuration](./configuration)
 - [Creating a Datapack](./creating-a-datapack)
 - [Functions](./functions)
-  - [Macros](./functions/macros)
+  - [Macros](./macros)
 - [Scoreboards](./scoreboards)
 
 Helpers:
 
-- [Display Entities](./helpers/display-entities)
+- [Display Entities](./display-entities)
