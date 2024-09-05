@@ -186,7 +186,7 @@ Click events perform an action when the text is clicked. The action can be to:
 ### Click Event Example
 
 ```kotlin
-val clickEventComponent = text("Click me!") {
+val clickEventComponent = textComponent("Click me!") {
 	clickEvent {
 		runCommand {
 			say("Hello, world!")
