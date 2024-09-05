@@ -98,7 +98,7 @@ The `separator` property can be used to change the separator between the element
 ### Example
 
 ```kotlin
-val nbtComponent = nbtComponent("Health", entity = nearestEntity() {
+val nbtComponent = nbtComponent("Health", entity = nearestEntity {
 	type = EntityType.CREEPER
 })
 ```
