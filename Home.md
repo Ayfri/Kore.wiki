@@ -2,6 +2,7 @@ Kore is a Kotlin library for creating Minecraft datapacks. It provides a type-sa
 
 Explore the different pages:
 
+- [Chat Components](./chat-components)
 - [Configuration](./configuration)
 - [Creating a Datapack](./creating-a-datapack)
 - [Functions](./functions)
