@@ -1,6 +1,7 @@
 Explore the different pages:
 
 - [Home](./home)
+- [Chat Components](./chat-components)
 - [Configuration](./configuration)
 - [Creating a Datapack](./creating-a-datapack)
 - [Functions](./functions)
