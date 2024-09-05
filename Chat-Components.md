@@ -81,7 +81,7 @@ The `KeybindComponent` displays a keybind. The keybind is displayed in the playe
 ### Example
 
 ```kotlin
-val keybindComponent = keybindComponent("key.inventory")
+val keybindComponent = keybindComponent("key.sprint")
 ```
 
 In-game example:<br>
