@@ -7,6 +7,7 @@ Explore the different pages:
 - [Creating a Datapack](./creating-a-datapack)
 - [Functions](./functions)
   - [Macros](./macros)
+- [Recipes](./recipes)
 - [Scoreboards](./scoreboards)
 
 Helpers:
