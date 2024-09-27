@@ -53,7 +53,7 @@ For crafting recipes with a specific shape:
 ```kotlin
 craftingShaped("unique_recipe_name") {
     pattern(
-        " A ",
+        " A ", // It's a common pattern to format recipe patterns like this, to make them more readable
         " B ",
         " C "
     )
@@ -130,23 +130,16 @@ smithingTransform("unique_recipe_name") {
 }
 ```
 
-Note that you also have the `smithingTrim` function for trim recipes which is similar to `smithingTransform` but without the `result` field.
-
 ## Smithing Trim Recipes
 
 For smithing trim recipes:
 
 ```kotlin
 smithingTrim("unique_recipe_name") {
-    template {
-        item = Items.SMITHING_TEMPLATE
-    }
-    base {
-        item = Items.IRON_CHESTPLATE
-    }
-    addition {
-        item = Items.GOLD_INGOT
-    }
+    template(Items.SMITHING_TEMPLATE)
+    base(Items.IRON_CHESTPLATE)
+   
+    addition(Items.GOLD_INGOT)
 }
 ```
 
@@ -156,9 +149,8 @@ To define a stonecutting recipe:
 
 ```kotlin
 stoneCutting("unique_recipe_name") {
-    ingredient {
-        item = Items.STONE
-    }
+    ingredient(Items.STONE)
+
     result = Items.STONE_SLAB
     count = 2
 }
@@ -176,12 +168,19 @@ ingredient {
 }
 ```
 
+You also have a shorter form for defining an ingredient:
+```kotlin
+ingredient(Items.COBBLESTONE)
+// or
+ingredient(tag = Tags.Item.COBBLESTONE)
+```
+
 ## Setting the Result
 
 When specifying the result of a recipe:
 
 ```kotlin
-result = itemStack(Items.ENCHANTED_BOOK) {
+result = Items.ENCHANTED_BOOK {
     enchantments {
         enchantment(Enchantments.SHARPNESS, 5)
     }
