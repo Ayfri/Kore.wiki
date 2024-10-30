@@ -10,10 +10,10 @@ dataPack("my_datapack") {
 }.generate()
 ```
 
-This will generate the datapack with the given name in the `out` folder by default.
-If `generate()` is not called, the datapack will not be generated.
+This will generate the datapack with the given name in the `out` folder by default. If `generate()` is not called, the datapack will not be
+generated.
 
-**Use `generateZip()` method to generate the datapack as a zip file.**
+Check the [Generation](#generation) section for more information.
 
 ## Changing Output Folder
 
@@ -61,8 +61,7 @@ dataPack("mydatapack") {
 
 ## Filters
 
-Filters are used to filter out certain files from the datapack.
-For now, you can only filter out block files.
+Filters are used to filter out certain files from the datapack. For now, you can only filter out block files.
 
 For example, to filter out all `.txt` files:
 
@@ -105,3 +104,123 @@ dataPack("my_datapack") {
 ```
 
 This demonstrates adding a custom recipe to the datapack.
+
+## Generation
+
+To generate the datapack, call the `generate()` function:
+
+```kotlin
+dataPack("my_datapack") {
+	// datapack code here
+}.generate()
+```
+
+This will generate the datapack with the given name in the `out` folder by default.<br>
+To change the output folder, use the `path` property:
+
+```kotlin
+dataPack("my_datapack") {
+	path = Path("%appdata%/.minecraft/saves/my_world/datapacks")
+}.generate()
+```
+
+### Zip Generation
+
+To generate a zip file of the datapack, use the `generateZip` function:
+
+```kotlin
+dataPack("my_datapack") {
+	// datapack code here
+}.generateZip()
+```
+
+### Merging with existing datapacks
+
+To merge the generated datapack with an existing datapack, use the DSL with the function `mergeWithDatapacks`:
+
+```kotlin
+dataPack("my_datapack") {
+	// datapack code here
+}.generate {
+	mergeWithDatapacks("existing_datapack 1", "existing_datapack 2")
+}
+```
+
+If a zip is provided, it will be considered as a datapack and merged with the generated datapack.<br>
+It will unzip the zip in a temporary folder of your system and merge it with the generated datapack, this will not remove the temporary
+folder.
+
+#### Checking for compatibility
+
+When merging with other datapacks, Kore will check if the pack format is the same. If it is not, it will print a warning message.
+
+Example:
+
+```kotlin
+val myDatapack1 = dataPack("my_datapack 1") {
+	// datapack code here
+
+	pack {
+		format = 40
+	}
+}
+
+val myDatapack2 = dataPack("my_datapack 2") {
+	// datapack code here
+	pack {
+		format = 50
+	}
+}
+
+myDatapack1.generate {
+	mergeWithDatapacks(myDatapack2)
+}
+```
+
+This will print out the following message:
+
+```
+The pack format of the other pack is different from the current one. This may cause issues.
+Format: current: 40 other: 50.
+```
+
+It also checks for `supportedFormats` and warns if the other pack is not supported.
+
+#### Tags
+
+When merging with other datapacks, Kore will merge the tags `minecraft/tags/function/load.json` and `minecraft/tags/functions/tick.json`.
+
+Example:
+
+```kotlin
+val myDatapack1 = dataPack("my_datapack 1") {
+	// datapack code here
+
+	load("my_main_function") {
+		say("Hello World!")
+	}
+}
+
+val myDatapack2 = dataPack("my_datapack 2") {
+	// datapack code here
+	load("load") {
+		say("Hello Everyone!")
+	}
+}
+
+myDatapack1.generate {
+	mergeWithDatapacks(myDatapack2)
+}
+```
+
+The resulting `load.json` file will contain:
+
+```json
+{
+	"replace": false,
+	"values": [
+		"my_datapack_1:generated_scope/my_main_function",
+		"my_datapack_2:generated_scope/load"
+	]
+}
+```
