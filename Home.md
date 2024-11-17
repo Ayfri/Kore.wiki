@@ -10,6 +10,7 @@ Explore the different pages:
 	- [Macros](./macros)
 - Data-Driven Features:
 	- [Advancements](./advancements)
+		- [Triggers](./advancements/triggers)
 	- [Recipes](./recipes)
 - [Scoreboards](./scoreboards)
 
