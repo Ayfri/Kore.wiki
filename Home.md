@@ -1,4 +1,5 @@
-Kore is a Kotlin library for creating Minecraft datapacks. It provides a type-safe and concise way to generate Minecraft datapacks using Kotlin DSL.
+Kore is a Kotlin library for creating Minecraft datapacks. It provides a type-safe and concise way to generate Minecraft datapacks using
+Kotlin DSL.
 
 Explore the different pages:
 
@@ -6,8 +7,10 @@ Explore the different pages:
 - [Configuration](./configuration)
 - [Creating a Datapack](./creating-a-datapack)
 - [Functions](./functions)
-  - [Macros](./macros)
-- [Recipes](./recipes)
+	- [Macros](./macros)
+- Data-Driven Features:
+	- [Advancements](./advancements)
+	- [Recipes](./recipes)
 - [Scoreboards](./scoreboards)
 
 Helpers:

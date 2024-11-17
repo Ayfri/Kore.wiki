@@ -5,8 +5,10 @@ Explore the different pages:
 - [Configuration](./configuration)
 - [Creating a Datapack](./creating-a-datapack)
 - [Functions](./functions)
-  - [Macros](./macros)
-- [Recipes](./recipes)
+	- [Macros](./macros)
+- Data-Driven Features:
+	- [Advancements](./advancements)
+	- [Recipes](./recipes)
 - [Scoreboards](./scoreboards)
 
 Helpers:
