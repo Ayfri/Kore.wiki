@@ -66,9 +66,9 @@ advancement("my_advancement") {
 
 ## Criteria
 
-Example usage:
-
-Criteria define the conditions that must be met to earn the advancement. You can add multiple criteria:
+Criteria define the conditions that must be met to earn the advancement.<br>
+Each criterion can have predicate conditions that must be met for the criterion to be completed on top of its properties.<br>
+You can add multiple criteria:
 
 ```kotlin
 advancement("my_advancement") {
@@ -82,7 +82,7 @@ advancement("my_advancement") {
 
 		// With conditions
 		sleptInBed("sleep_in_bed") {
-			conditions {
+			conditions { // Predicates
 				randomChance(0.8f)
 				timeCheck(5f..15f)
 			}
