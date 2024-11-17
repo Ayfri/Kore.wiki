@@ -93,7 +93,7 @@ advancement("my_advancement") {
 
 ## Available Triggers
 
-Check the [Triggers](./advancements/triggers) page for a list of available triggers.
+Check the [Triggers](./advancements-triggers) page for a list of available triggers.
 
 ## Requirements
 
