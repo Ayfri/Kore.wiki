@@ -1,18 +1,18 @@
 # Using Components in Minecraft with Kore
 
-In Minecraft, components are a new tool to play with that have a crucial role in defining and manipulating the properties of in-game items. The
-Kore library provides a comprehensive and user-friendly way to work with these components, enabling you to create custom items with ease. This
-article will guide you through the process of using components with Kore, showcasing examples and best practices.
+In Minecraft, components are a new tool to play with that have a crucial role in defining and manipulating the properties of in-game items.
+The Kore library provides a comprehensive and user-friendly way to work with these components, enabling you to create custom items with
+ease. This article will guide you through the process of using components with Kore, showcasing examples and best practices.
 
 ## Creating Custom Items with Components
 
-Let's delve into creating custom items with various components using Kore. Below are examples of how to define and manipulate item properties such as attribute
-modifiers, enchantments, and more.
+Let's delve into creating custom items with various components using Kore. Below are examples of how to define and manipulate item
+properties such as attribute modifiers, enchantments, and more.
 
 ### Attribute Modifiers
 
-Attribute modifiers allow you to alter the attributes of an item, such as increasing damage or changing the scale. Here's how to define a stone sword with an
-attribute modifier using Kore:
+Attribute modifiers allow you to alter the attributes of an item, such as increasing damage or changing the scale. Here's how to define a
+stone sword with an attribute modifier using Kore:
 
 ```kotlin
 import io.github.ayfri.kore.arguments.types.literals.randomUUID
@@ -24,7 +24,7 @@ val uuid = randomUUID()
 val attributeModifiersTest = Items.STONE_SWORD {
     attributeModifiers {
         modifier(
-            type = Attributes.GENERIC_SCALE,
+            type = Attributes.SCALE,
             amount = 1.0,
             name = "Big!",
             operation = AttributeModifierOperation.ADD_VALUE,
@@ -132,7 +132,8 @@ recipes {
 
 ## Example Usage
 
-To give yourself an item with custom components using the `/give` command, you can define the item and its components as shown in the following example:
+To give yourself an item with custom components using the `/give` command, you can define the item and its components as shown in the
+following example:
 
 ```kotlin
 import io.github.ayfri.kore.generated.Items
@@ -153,11 +154,13 @@ val customStone = Items.STONE {
 give(self(), customStone)
 ```
 
-This example creates a custom stone item with a special name "Special Stone" in aqua color and gives it to the player using the `/give` command.
+This example creates a custom stone item with a special name "Special Stone" in aqua color and gives it to the player using the `/give`
+command.
 
 ## Custom Component
 
-You can create custom components by extending the `CustomComponent` class. Here's an example of a custom component that adds a custom attribute to an item:
+You can create custom components by extending the `CustomComponent` class. Here's an example of a custom component that adds a custom
+attribute to an item:
 
 ```kotlin
 package your.package
@@ -220,13 +223,14 @@ val customItem = Items.DIAMOND_SWORD {
 
 ## Conclusion
 
-Components are a powerful tool for customizing Minecraft objects, and the Kore library makes it easier than ever to work with these components programmatically.
-Whether you're adding custom attributes, enchantments, or creating complex items with multiple components, Kore provides a robust and intuitive API for
-enhancing your Minecraft experience.
+Components are a powerful tool for customizing Minecraft objects, and the Kore library makes it easier than ever to work with these
+components programmatically. Whether you're adding custom attributes, enchantments, or creating complex items with multiple components, Kore
+provides a robust and intuitive API for enhancing your Minecraft experience.
 
-By following the examples and practices outlined in this article, you can leverage the full potential of components in your Minecraft projects, creating richer
-and more engaging content for players.
+By following the examples and practices outlined in this article, you can leverage the full potential of components in your Minecraft
+projects, creating richer and more engaging content for players.
 
-For more detailed information on how to use Kore for other purposes, refer to the [official Kore documentation](https://github.com/Ayfri/Kore/wiki).
+For more detailed information on how to use Kore for other purposes, refer to
+the [official Kore documentation](https://github.com/Ayfri/Kore/wiki).
 
 Happy crafting!
