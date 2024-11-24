@@ -358,7 +358,7 @@ enchantedItem("enchant_item") {
 
 ---
 
-### `enter_block`
+### `enterBlock`
 
 **Description:**  
 Triggers when a player enters a specific block.
@@ -638,25 +638,36 @@ itemUsedOnBlock("bone_meal_use") {
 
 ---
 
-### `killedByCrossbow`
+### `killedByArrow`
 
 **Description:**  
 Triggers when killed by a crossbow.
 
 **Properties:**
 
+- `firedFromWeapon`: The weapon used to fire the arrow.
 - `uniqueEntityTypes`: The number of unique entity types involved.
 - `victims`: The entities that were killed.
 
 **Example:**
 
 ```kotlin
-killedByCrossbow("crossbow_kill") {
-	uniqueEntityTypes = rangeOrInt(1)
-	victims {
+killedByArrow("killed_by_arrow") {
+	firedFromWeapon {
+		items = listOf(Items.BOW)
+		components {
+			enchantments {
+				enchantment(Enchantments.POWER, 5)
+			}
+		}
+	}
+
+	uniqueEntityTypes = rangeOrInt(1..5)
+
+	victim {
 		conditions {
 			entityProperties {
-				type(EntityTypes.ZOMBIE)
+				type(EntityTypes.PLAYER)
 			}
 		}
 	}
