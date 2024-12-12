@@ -197,7 +197,9 @@ fun ComponentsScope.use(
     cooldown: Float? = null,
     consume: Boolean? = null,
     sound: SoundArgument? = null,
-) = UseComponent(function, damage, cooldown, consume, sound)
+) = apply {
+    this["use_component"] = UseComponent(function, damage, cooldown, consume, sound)
+}
 ```
 
 And here's how you can use this custom component in an item definition:
@@ -219,6 +221,8 @@ val customItem = Items.DIAMOND_SWORD {
         sound = Sounds.Entity.Player.Attack.CRIT1
     )
 }
+// Result:
+minecraft:diamond_sword[use_component={function:"datapack:use_weapon",damage:4,cooldown:1.5f,sound:"entity/player/attack/crit1"}]
 ```
 
 ## Conclusion
